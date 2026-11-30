@@ -1,4 +1,4 @@
-# Generated from the 1.0.5 release digests. See README.md to refresh.
+# Generated from packages/bennugd64.json (1.0.5). See README.md to refresh.
 class Bennugd64 < Formula
   desc "64-bit fork of the BennuGD compiler and interpreter"
   homepage "https://github.com/humbertodias/BennuGD64"

@@ -1,28 +1,46 @@
 # humbertodias/tap
 
+Homebrew tap and Scoop bucket. Each package is described once in
+`packages/<name>.json`. `./gen_formula.py` writes `Formula/<name>.rb` and
+`bucket/<name>.json` from that file and the GitHub release checksums.
+
+## Install
+
+macOS and Linux:
+
 ```sh
-brew install humbertodias/tap/bennugd64
+brew install humbertodias/tap/<name>
 ```
 
-[BennuGD64](https://github.com/humbertodias/BennuGD64) — a 64-bit fork of BennuGD.
-The formula installs the static binaries: `bgdc` (compiler) and `bgdi` (interpreter).
-
-Bottles are the prebuilt release archives, so nothing compiles at install time.
-macOS (Apple Silicon and Intel) and Linux x86_64.
-
-## Refreshing the formula for a new release
-
-`Formula/bennugd64.rb` pins a version and the SHA256 checksums of the static
-archives (`macos-arm64`, `macos-x86_64`, `linux-x86_64`). Regenerate it rather
-than hand-editing:
+Windows, once per machine:
 
 ```sh
-./gen_formula.py 1.0.5 > Formula/bennugd64.rb
-git commit -am "bennugd64 1.0.5" && git push
+scoop bucket add humbertodias https://github.com/humbertodias/homebrew-tap
+scoop install humbertodias/<name>
 ```
 
-Then verify against a real install:
+## Packages
+
+<!-- packages:start -->
+- [bennugd64](https://github.com/humbertodias/BennuGD64) — 64-bit fork of the BennuGD compiler and interpreter
+<!-- packages:end -->
+
+## Add or update a package
+
+Edit `packages/<name>.json`: repository, version, binaries, tests, and which
+release archives exist. Then regenerate instead of editing the formula or the
+Scoop manifest by hand:
 
 ```sh
-brew update && brew reinstall bennugd64 && bgdc --help
+./gen_formula.py bennugd64
+./gen_formula.py bennugd64 1.0.6   # set the version, then regenerate
+```
+
+Commit `packages/<name>.json` together with the generated `Formula/<name>.rb`
+and `bucket/<name>.json`. Homebrew and Scoop install those generated files.
+
+Verify a Homebrew install:
+
+```sh
+brew update && brew reinstall <name>
 ```
