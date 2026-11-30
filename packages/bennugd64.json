@@ -5,7 +5,12 @@
     "license": "Zlib",
     "repo": "humbertodias/BennuGD64",
     "version": "1.0.5",
-    "asset": "{name}-{version}-{target}-static.{ext}",
+    "asset": "{name}-{version}-{target}-{linkage}.{ext}",
+    "default_linkage": "static",
+    "linkages": [
+        {"name": "static", "layout": "bin"},
+        {"name": "shared", "layout": "libexec"}
+    ],
     "targets": {
         "macos-arm64": "tar.gz",
         "macos-x86_64": "tar.gz",

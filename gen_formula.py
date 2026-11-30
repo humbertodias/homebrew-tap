@@ -47,17 +47,62 @@ def release_digests(repo, tag):
 
 
 def asset_name(pkg, target, ext, version_token):
-    pattern = pkg.get("asset", "{name}-{version}-{target}-static.{ext}")
+    pattern = pkg.get("asset", "{name}-{version}-{target}-{linkage}.{ext}")
     return pattern.format(
         name=pkg["name"],
         version=version_token,
         target=target,
         ext=ext,
+        linkage=pkg.get("linkage", "static"),
     )
+
+
+def expand(pkg):
+    """One installable variant per linkage. The default keeps the package name."""
+    linkages = pkg.get("linkages")
+    if not linkages:
+        return [{**pkg, "formula": pkg["name"], "layout": pkg.get("layout", "bin"), "conflicts": []}]
+
+    specs = []
+    for item in linkages:
+        if isinstance(item, str):
+            specs.append({"name": item, "layout": "libexec" if item == "shared" else "bin"})
+        else:
+            specs.append({
+                "name": item["name"],
+                "layout": item.get("layout", "libexec" if item["name"] == "shared" else "bin"),
+            })
+    default = pkg.get("default_linkage", specs[0]["name"])
+    formulas = [
+        pkg["name"] if spec["name"] == default else f"{pkg['name']}-{spec['name']}"
+        for spec in specs
+    ]
+    variants = []
+    for spec, formula in zip(specs, formulas):
+        desc = pkg["desc"]
+        if spec["name"] != default:
+            desc = f"{desc} ({spec['name']} modules)"
+        variants.append({
+            **pkg,
+            "formula": formula,
+            "linkage": spec["name"],
+            "layout": spec["layout"],
+            "desc": desc,
+            "conflicts": [other for other in formulas if other != formula],
+        })
+    return variants
 
 
 def ruby_class_name(name):
     return "".join(part.capitalize() for part in name.replace("_", "-").split("-"))
+
+
+def install_lines(pkg):
+    if pkg.get("layout") == "libexec":
+        lines = ["    libexec.install Dir[\"*\"]"]
+        lines.extend(f'    bin.write_exec_script libexec/"{binary}"' for binary in pkg["bin"])
+        return "\n".join(lines)
+    return "\n".join(f'    bin.install "{binary}"' for binary in pkg["bin"])
 
 
 def formula_text(pkg, sums, source_url):
@@ -84,7 +129,11 @@ def formula_text(pkg, sums, source_url):
         if blocks[os_name]:
             os_parts.append(f"  {os_name} do\n" + "\n".join(blocks[os_name]) + "\n  end")
 
-    install = "\n".join(f'    bin.install "{binary}"' for binary in pkg["bin"])
+    install = install_lines(pkg)
+    conflicts = ""
+    if pkg.get("conflicts"):
+        quoted = ", ".join(f'"{name}"' for name in pkg["conflicts"])
+        conflicts = f"\n  conflicts_with {quoted}, because: \"both install the same binaries\"\n"
     tests = []
     for test in pkg.get("tests", []):
         binary = test["bin"]
@@ -102,15 +151,17 @@ def formula_text(pkg, sums, source_url):
             tests.append(f'    assert_match "{match}", shell_output("{command}")')
 
     body = "\n\n".join(os_parts)
-    return f'''# Generated from packages/{pkg["name"]}.json ({version}). See README.md to refresh.
-class {ruby_class_name(pkg["name"])} < Formula
+    linkage = pkg.get("linkage")
+    suffix = f", {linkage}" if linkage else ""
+    return f'''# Generated from packages/{pkg["name"]}.json ({version}{suffix}). See README.md to refresh.
+class {ruby_class_name(pkg["formula"])} < Formula
   desc "{pkg["desc"]}"
   homepage "{pkg["homepage"]}"
   version "{version}"
   license "{pkg["license"]}"
 
 {body}
-
+{conflicts}
   def install
 {install}
   end
@@ -174,7 +225,8 @@ def update_readme(packages):
         return
     lines = []
     for pkg in packages:
-        lines.append(f'- [{pkg["name"]}]({pkg["homepage"]}) — {pkg["desc"]}')
+        for variant in expand(pkg):
+            lines.append(f'- [{variant["formula"]}]({pkg["homepage"]}) — {variant["desc"]}')
     block = start + "\n" + "\n".join(lines) + "\n" + end
     pre, rest = text.split(start, 1)
     _, post = rest.split(end, 1)
@@ -192,20 +244,20 @@ def load_package(path, version=None):
 def generate(pkg):
     tag = pkg.get("tag", pkg["version"])
     source_url, sums = release_digests(pkg["repo"], tag)
-    name = pkg["name"]
-
     brew_targets = [target for target in pkg["targets"] if target in BREW_TARGETS]
-    if brew_targets:
-        formula_path = ROOT / "Formula" / f"{name}.rb"
-        formula_path.parent.mkdir(parents=True, exist_ok=True)
-        formula_path.write_text(formula_text(pkg, sums, source_url))
-        print(f"wrote {formula_path}")
+    windows = any(target in SCOOP_ARCH for target in pkg["targets"])
 
-    if any(target in SCOOP_ARCH for target in pkg["targets"]):
-        scoop_path = ROOT / "bucket" / f"{name}.json"
-        scoop_path.parent.mkdir(parents=True, exist_ok=True)
-        scoop_path.write_text(scoop_text(pkg, sums, source_url))
-        print(f"wrote {scoop_path}")
+    for variant in expand(pkg):
+        if brew_targets:
+            formula_path = ROOT / "Formula" / f"{variant['formula']}.rb"
+            formula_path.parent.mkdir(parents=True, exist_ok=True)
+            formula_path.write_text(formula_text(variant, sums, source_url))
+            print(f"wrote {formula_path}")
+        if windows:
+            scoop_path = ROOT / "bucket" / f"{variant['formula']}.json"
+            scoop_path.parent.mkdir(parents=True, exist_ok=True)
+            scoop_path.write_text(scoop_text(variant, sums, source_url))
+            print(f"wrote {scoop_path}")
 
 
 def main():

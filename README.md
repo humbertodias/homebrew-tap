@@ -19,10 +19,15 @@ scoop bucket add humbertodias https://github.com/humbertodias/homebrew-tap
 scoop install humbertodias/<name>
 ```
 
+`<name>` is the package for the default build. A shared build is a second
+package, `<name>-shared`, and the two conflict because both install the same
+binaries.
+
 ## Packages
 
 <!-- packages:start -->
 - [bennugd64](https://github.com/humbertodias/BennuGD64) — 64-bit fork of the BennuGD compiler and interpreter
+- [bennugd64-shared](https://github.com/humbertodias/BennuGD64) — 64-bit fork of the BennuGD compiler and interpreter (shared modules)
 <!-- packages:end -->
 
 ## Add or update a package

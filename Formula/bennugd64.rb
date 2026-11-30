@@ -1,4 +1,4 @@
-# Generated from packages/bennugd64.json (1.0.5). See README.md to refresh.
+# Generated from packages/bennugd64.json (1.0.5, static). See README.md to refresh.
 class Bennugd64 < Formula
   desc "64-bit fork of the BennuGD compiler and interpreter"
   homepage "https://github.com/humbertodias/BennuGD64"
@@ -22,6 +22,8 @@ class Bennugd64 < Formula
       sha256 "56c46fe54b441f00893515bd5c4e78684d168cd3e05faadaf0d35508f6196b8b"
     end
   end
+
+  conflicts_with "bennugd64-shared", because: "both install the same binaries"
 
   def install
     bin.install "bgdc"
