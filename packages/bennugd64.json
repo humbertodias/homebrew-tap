@@ -4,12 +4,18 @@
     "homepage": "https://github.com/humbertodias/BennuGD64",
     "license": "Zlib",
     "repo": "humbertodias/BennuGD64",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "asset": "{name}-{version}-{target}-{linkage}.{ext}",
     "default_linkage": "static",
     "linkages": [
-        {"name": "static", "layout": "bin"},
-        {"name": "shared", "layout": "libexec"}
+        {
+            "name": "static",
+            "layout": "bin"
+        },
+        {
+            "name": "shared",
+            "layout": "libexec"
+        }
     ],
     "targets": {
         "macos-arm64": "tar.gz",
@@ -17,9 +23,20 @@
         "linux-x86_64": "tar.gz",
         "windows-x86_64": "zip"
     },
-    "bin": ["bgdc", "bgdi"],
+    "bin": [
+        "bgdc",
+        "bgdi"
+    ],
     "tests": [
-        {"bin": "bgdc", "args": "--help", "match": "BGDC {version}"},
-        {"bin": "bgdi", "match": "BGDI {version}", "status": 255}
+        {
+            "bin": "bgdc",
+            "args": "--help",
+            "match": "BGDC {version}"
+        },
+        {
+            "bin": "bgdi",
+            "match": "BGDI {version}",
+            "status": 255
+        }
     ]
 }
