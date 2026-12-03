@@ -1,13 +1,13 @@
 {
-    "version": "1.0.6",
+    "version": "1.0.7",
     "description": "64-bit fork of the BennuGD compiler and interpreter",
     "homepage": "https://github.com/humbertodias/BennuGD64",
     "license": "Zlib",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/humbertodias/BennuGD64/releases/download/1.0.6/bennugd64-1.0.6-windows-x86_64-static.zip",
-            "hash": "9a56477110b0430c0328ff60b5c30409b7416f5a2692a36f2eccd05c98dcdede",
-            "extract_dir": "bennugd64-1.0.6-windows-x86_64-static"
+            "url": "https://github.com/humbertodias/BennuGD64/releases/download/1.0.7/bennugd64-1.0.7-windows-x86_64-static.zip",
+            "hash": "0bd1696b86d2601b9cadd54d13a275aaaa976fcaee020f55e93c1a8551bc7c18",
+            "extract_dir": "bennugd64-1.0.7-windows-x86_64-static"
         }
     },
     "bin": [
