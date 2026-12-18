@@ -57,6 +57,10 @@ def asset_name(pkg, target, ext, version_token):
     )
 
 
+def release_tag(pkg):
+    return pkg.get("tag", pkg.get("tag_prefix", "") + pkg["version"])
+
+
 def expand(pkg):
     """One installable variant per linkage. The default keeps the package name."""
     linkages = pkg.get("linkages")
@@ -107,7 +111,7 @@ def install_lines(pkg):
 
 def formula_text(pkg, sums, source_url):
     version = pkg["version"]
-    tag = pkg.get("tag", version)
+    tag = release_tag(pkg)
     repo = pkg["repo"]
     blocks = {"on_macos": [], "on_linux": []}
     for target, ext in pkg["targets"].items():
@@ -151,6 +155,7 @@ def formula_text(pkg, sums, source_url):
             tests.append(f'    assert_match "{match}", shell_output("{command}")')
 
     body = "\n\n".join(os_parts)
+    license_line = f'  license "{pkg["license"]}"\n' if pkg.get("license") else ""
     linkage = pkg.get("linkage")
     suffix = f", {linkage}" if linkage else ""
     return f'''# Generated from packages/{pkg["name"]}.json ({version}{suffix}). See README.md to refresh.
@@ -158,8 +163,7 @@ class {ruby_class_name(pkg["formula"])} < Formula
   desc "{pkg["desc"]}"
   homepage "{pkg["homepage"]}"
   version "{version}"
-  license "{pkg["license"]}"
-
+{license_line}
 {body}
 {conflicts}
   def install
@@ -175,7 +179,8 @@ end
 
 def scoop_text(pkg, sums, source_url):
     version = pkg["version"]
-    tag = pkg.get("tag", version)
+    tag = release_tag(pkg)
+    latest_tag = pkg.get("tag_prefix", "") + "$version"
     repo = pkg["repo"]
     architecture = {}
     autoupdate = {}
@@ -186,19 +191,18 @@ def scoop_text(pkg, sums, source_url):
         archive = asset_name(pkg, target, ext, version)
         if archive not in sums:
             sys.exit(f"{archive} missing from {source_url}")
-        folder = archive[: -(len(ext) + 1)]
         latest = asset_name(pkg, target, ext, "$version")
-        latest_folder = latest[: -(len(ext) + 1)]
         base = f"https://github.com/{repo}/releases/download"
         architecture[arch] = {
             "url": f"{base}/{tag}/{archive}",
             "hash": sums[archive],
-            "extract_dir": folder,
         }
         autoupdate[arch] = {
-            "url": f"{base}/$version/{latest}",
-            "extract_dir": latest_folder,
+            "url": f"{base}/{latest_tag}/{latest}",
         }
+        if not pkg.get("flat_archive"):
+            architecture[arch]["extract_dir"] = archive[: -(len(ext) + 1)]
+            autoupdate[arch]["extract_dir"] = latest[: -(len(ext) + 1)]
 
     if not architecture:
         return None
@@ -207,7 +211,7 @@ def scoop_text(pkg, sums, source_url):
         "version": version,
         "description": pkg["desc"],
         "homepage": pkg["homepage"],
-        "license": pkg["license"],
+        "license": pkg.get("license") or "Unknown",
         "architecture": architecture,
         "bin": [f"{binary}.exe" for binary in pkg["bin"]],
         "checkver": "github",
@@ -242,7 +246,7 @@ def load_package(path, version=None):
 
 
 def generate(pkg):
-    tag = pkg.get("tag", pkg["version"])
+    tag = release_tag(pkg)
     source_url, sums = release_digests(pkg["repo"], tag)
     brew_targets = [target for target in pkg["targets"] if target in BREW_TARGETS]
     windows = any(target in SCOOP_ARCH for target in pkg["targets"])

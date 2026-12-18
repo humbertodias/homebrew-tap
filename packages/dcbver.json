@@ -1,0 +1,28 @@
+{
+    "name": "dcbver",
+    "desc": "Identify game engines and bytecode versions from game files",
+    "homepage": "https://github.com/humbertodias/dcbver",
+    "repo": "humbertodias/dcbver",
+    "version": "0.0.2",
+    "tag_prefix": "v",
+    "asset": "{name}-{target}.{ext}",
+    "flat_archive": true,
+    "targets": {
+        "macos-arm64": "tar.gz",
+        "macos-x86_64": "tar.gz",
+        "linux-arm64": "tar.gz",
+        "linux-x86_64": "tar.gz",
+        "windows-x86_64": "zip",
+        "windows-arm64": "zip"
+    },
+    "bin": [
+        "dcbver"
+    ],
+    "tests": [
+        {
+            "bin": "dcbver",
+            "args": "--help",
+            "match": "Identify the file and show its version"
+        }
+    ]
+}

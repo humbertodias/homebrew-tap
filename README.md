@@ -28,6 +28,7 @@ binaries.
 <!-- packages:start -->
 - [bennugd64](https://github.com/humbertodias/BennuGD64) — 64-bit fork of the BennuGD compiler and interpreter
 - [bennugd64-shared](https://github.com/humbertodias/BennuGD64) — 64-bit fork of the BennuGD compiler and interpreter (shared modules)
+- [dcbver](https://github.com/humbertodias/dcbver) — Identify game engines and bytecode versions from game files
 <!-- packages:end -->
 
 ## Add or update a package

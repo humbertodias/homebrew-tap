@@ -1,0 +1,30 @@
+{
+    "version": "0.0.2",
+    "description": "Identify game engines and bytecode versions from game files",
+    "homepage": "https://github.com/humbertodias/dcbver",
+    "license": "Unknown",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/humbertodias/dcbver/releases/download/v0.0.2/dcbver-windows-x86_64.zip",
+            "hash": "bd706d9c15ccd77a5f3b5f978ccb08bdb82cd77d5e755af72a6c0c563d3c64ee"
+        },
+        "arm64": {
+            "url": "https://github.com/humbertodias/dcbver/releases/download/v0.0.2/dcbver-windows-arm64.zip",
+            "hash": "907f1320fedf0f2b813f52070aa1a0cdd2e74416d30593340bf482d6c8ecbf35"
+        }
+    },
+    "bin": [
+        "dcbver.exe"
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/humbertodias/dcbver/releases/download/v$version/dcbver-windows-x86_64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/humbertodias/dcbver/releases/download/v$version/dcbver-windows-arm64.zip"
+            }
+        }
+    }
+}
