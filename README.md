@@ -1,42 +1,52 @@
 # humbertodias/tap
 
-Homebrew tap and Scoop bucket. Each package is described once in
-`packages/<name>.json`. `./gen_formula.py` writes `Formula/<name>.rb` and
-`bucket/<name>.json` from that file and the GitHub release checksums.
+Game development tools for macOS and Linux via Homebrew and Windows via Scoop.
 
 ## Install
 
-macOS and Linux:
+Replace `<name>` with a [package name](#packages), such as `fenix64`.
+
+### Homebrew · macOS and Linux
 
 ```sh
 brew install humbertodias/tap/<name>
 ```
 
-Windows, once per machine:
+### Scoop · Windows
 
-```sh
+```powershell
+# Add the bucket once
 scoop bucket add humbertodias https://github.com/humbertodias/homebrew-tap
 scoop install humbertodias/<name>
 ```
 
-`<name>` is the package for the default build. A shared build is a second
-package, `<name>-shared`, and the two conflict because both install the same
-binaries.
-
 ## Packages
 
-Badges show reported [Homebrew install events](https://formulae.brew.sh/analytics/)
-over rolling periods, including upgrades and reinstalls. A dash means no entry
-in the report. The [counts](analytics.json) refresh daily.
+Install only one build per project. The default and `-shared` builds provide the same commands.
 
 <!-- packages:start -->
-| Package | Description | 30 days | 90 days | 365 days |
-|---|---|---:|---:|---:|
-| [bennugd64](https://github.com/humbertodias/BennuGD64) | 64-bit fork of the BennuGD compiler and interpreter | ![bennugd64 installs over 30d][bennugd64-30d] | ![bennugd64 installs over 90d][bennugd64-90d] | ![bennugd64 installs over 365d][bennugd64-365d] |
-| [bennugd64-shared](https://github.com/humbertodias/BennuGD64) | 64-bit fork of the BennuGD compiler and interpreter (shared modules) | ![bennugd64-shared installs over 30d][bennugd64-shared-30d] | ![bennugd64-shared installs over 90d][bennugd64-shared-90d] | ![bennugd64-shared installs over 365d][bennugd64-shared-365d] |
-| [dcbver](https://github.com/humbertodias/dcbver) | Identify game engines and bytecode versions from game files | ![dcbver installs over 30d][dcbver-30d] | ![dcbver installs over 90d][dcbver-90d] | ![dcbver installs over 365d][dcbver-365d] |
-| [fenix64](https://github.com/humbertodias/Fenix64) | 64-bit Fenix compiler, interpreter and graphics tools for 2D games | ![fenix64 installs over 30d][fenix64-30d] | ![fenix64 installs over 90d][fenix64-90d] | ![fenix64 installs over 365d][fenix64-365d] |
-| [fenix64-shared](https://github.com/humbertodias/Fenix64) | 64-bit Fenix compiler, interpreter and graphics tools for 2D games (shared modules) | ![fenix64-shared installs over 30d][fenix64-shared-30d] | ![fenix64-shared installs over 90d][fenix64-shared-90d] | ![fenix64-shared installs over 365d][fenix64-shared-365d] |
+
+| Package | Description | Shared build |
+|---|---|---|
+| [bennugd64](https://github.com/humbertodias/BennuGD64) | 64-bit fork of the BennuGD compiler and interpreter | `bennugd64-shared` |
+| [dcbver](https://github.com/humbertodias/dcbver) | Identify game engines and bytecode versions from game files | — |
+| [fenix64](https://github.com/humbertodias/Fenix64) | 64-bit Fenix compiler, interpreter and graphics tools for 2D games | `fenix64-shared` |
+
+<details>
+<summary><strong>Homebrew install statistics</strong></summary>
+
+| Formula | 30 days | 90 days | 365 days |
+|---|---:|---:|---:|
+| `bennugd64` | ![bennugd64 installs over 30d][bennugd64-30d] | ![bennugd64 installs over 90d][bennugd64-90d] | ![bennugd64 installs over 365d][bennugd64-365d] |
+| `bennugd64-shared` | ![bennugd64-shared installs over 30d][bennugd64-shared-30d] | ![bennugd64-shared installs over 90d][bennugd64-shared-90d] | ![bennugd64-shared installs over 365d][bennugd64-shared-365d] |
+| `dcbver` | ![dcbver installs over 30d][dcbver-30d] | ![dcbver installs over 90d][dcbver-90d] | ![dcbver installs over 365d][dcbver-365d] |
+| `fenix64` | ![fenix64 installs over 30d][fenix64-30d] | ![fenix64 installs over 90d][fenix64-90d] | ![fenix64 installs over 365d][fenix64-365d] |
+| `fenix64-shared` | ![fenix64-shared installs over 30d][fenix64-shared-30d] | ![fenix64-shared installs over 90d][fenix64-shared-90d] | ![fenix64-shared installs over 365d][fenix64-shared-365d] |
+
+[Homebrew Analytics](https://formulae.brew.sh/analytics/) includes upgrades and reinstalls.
+A dash means no reported data. [Counts](analytics.json) refresh daily.
+
+</details>
 
 [bennugd64-30d]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhumbertodias%2Fhomebrew-tap%2Fmain%2Fanalytics.json&query=%24%5B%27bennugd64%27%5D%5B%2730d%27%5D&label=brew&logo=homebrew&color=orange
 [bennugd64-90d]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhumbertodias%2Fhomebrew-tap%2Fmain%2Fanalytics.json&query=%24%5B%27bennugd64%27%5D%5B%2790d%27%5D&label=brew&logo=homebrew&color=orange
@@ -56,22 +66,23 @@ in the report. The [counts](analytics.json) refresh daily.
 
 <!-- packages:end -->
 
-## Add or update a package
+<details>
+<summary><strong>For maintainers · Add or update a package</strong></summary>
 
-Edit `packages/<name>.json`: repository, version, binaries, tests, and which
-release archives exist. Then regenerate instead of editing the formula or the
-Scoop manifest by hand:
-
-```sh
-./gen_formula.py bennugd64
-./gen_formula.py bennugd64 1.0.6   # set the version, then regenerate
-```
-
-Commit `packages/<name>.json` together with the generated `Formula/<name>.rb`
-and `bucket/<name>.json`. Homebrew and Scoop install those generated files.
-
-Verify a Homebrew install:
+Edit the repository, version, release archives, binaries and tests in
+`packages/<name>.json`. The generator reads checksums from GitHub Releases
+and updates the Homebrew formulas, Scoop manifests and README.
 
 ```sh
-brew update && brew reinstall <name>
+./gen_formula.py bennugd64         # Regenerate one package
+./gen_formula.py bennugd64 1.0.11  # Set a version and regenerate
 ```
+
+Commit the package definition, generated files in `Formula/` and `bucket/`,
+and any README changes together. After publishing, verify the installation.
+
+```sh
+brew update && brew reinstall humbertodias/tap/<name>
+```
+
+</details>

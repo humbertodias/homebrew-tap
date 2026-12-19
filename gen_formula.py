@@ -243,22 +243,34 @@ def update_readme(packages):
     end = "<!-- packages:end -->"
     if start not in text or end not in text:
         return
-    lines = ["| Package | Description | 30 days | 90 days | 365 days |",
-             "|---|---|---:|---:|---:|"]
+    lines = ["", "| Package | Description | Shared build |", "|---|---|---|"]
+    stats = ["| Formula | 30 days | 90 days | 365 days |", "|---|---:|---:|---:|"]
     references = []
     for pkg in packages:
-        for variant in expand(pkg):
+        variants = expand(pkg)
+        alternatives = ", ".join(
+            f'`{v["formula"]}`' for v in variants if v["formula"] != pkg["name"]
+        )
+        lines.append(
+            f'| [{pkg["name"]}]({pkg["homepage"]}) | {pkg["desc"]} | {alternatives or "—"} |'
+        )
+        if not any(target in BREW_TARGETS for target in pkg["targets"]):
+            continue
+        for variant in variants:
             name = variant["formula"]
-            cells = [f'[{name}]({pkg["homepage"]})', variant["desc"]]
+            cells = [f"`{name}`"]
             for period in PERIODS:
-                if not any(target in BREW_TARGETS for target in pkg["targets"]):
-                    cells.append("—")
-                    continue
                 key = f"{name}-{period}"
                 cells.append(f"![{name} installs over {period}][{key}]")
                 references.append(f"[{key}]: {badge_url(name, period)}")
-            lines.append("| " + " | ".join(cells) + " |")
-    lines.extend(["", *references, ""])
+            stats.append("| " + " | ".join(cells) + " |")
+    lines.extend([
+        "", "<details>", "<summary><strong>Homebrew install statistics</strong></summary>",
+        "", *stats, "",
+        "[Homebrew Analytics](https://formulae.brew.sh/analytics/) includes upgrades and reinstalls.",
+        "A dash means no reported data. [Counts](analytics.json) refresh daily.",
+        "", "</details>", "", *references, "",
+    ])
     block = start + "\n" + "\n".join(lines) + "\n" + end
     pre, rest = text.split(start, 1)
     _, post = rest.split(end, 1)
