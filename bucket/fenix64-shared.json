@@ -1,0 +1,26 @@
+{
+    "version": "0.84.1",
+    "description": "64-bit Fenix compiler, interpreter and graphics tools for 2D games (shared modules)",
+    "homepage": "https://github.com/humbertodias/Fenix64",
+    "license": "GPL-2.0-or-later",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/humbertodias/Fenix64/releases/download/0.84.1/fenix-windows-mingw-shared-0.84.1.zip",
+            "hash": "004ab8423b1fca2f91d46705c2570cd75e06e63adf8c5b658fdb54bda9f0a4ce"
+        }
+    },
+    "bin": [
+        "fxc.exe",
+        "fxi.exe",
+        "map.exe",
+        "fpg.exe"
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/humbertodias/Fenix64/releases/download/$version/fenix-windows-mingw-shared-$version.zip"
+            }
+        }
+    }
+}

@@ -1,0 +1,32 @@
+{
+    "name": "fenix64",
+    "desc": "64-bit Fenix compiler, interpreter and graphics tools for 2D games",
+    "homepage": "https://github.com/humbertodias/Fenix64",
+    "license": "GPL-2.0-or-later",
+    "repo": "humbertodias/Fenix64",
+    "version": "0.84.1",
+    "asset": "fenix-{target}-{linkage}-{version}.{ext}",
+    "asset_targets": {
+        "macos-arm64": "macos",
+        "linux-x86_64": "linux",
+        "windows-x86_64": "windows-mingw"
+    },
+    "flat_archive": true,
+    "default_linkage": "static",
+    "linkages": [
+        {"name": "static", "layout": "libexec"},
+        {"name": "shared", "layout": "libexec"}
+    ],
+    "targets": {
+        "macos-arm64": "zip",
+        "linux-x86_64": "zip",
+        "windows-x86_64": "zip"
+    },
+    "bin": ["fxc", "fxi", "map", "fpg"],
+    "chmod_bin": true,
+    "test_env": {"SDL_VIDEODRIVER": "dummy"},
+    "tests": [
+        {"bin": "fxc", "match": "FXC {version}"},
+        {"bin": "fxi", "match": "FXI {version}", "status": 1}
+    ]
+}

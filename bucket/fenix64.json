@@ -1,0 +1,26 @@
+{
+    "version": "0.84.1",
+    "description": "64-bit Fenix compiler, interpreter and graphics tools for 2D games",
+    "homepage": "https://github.com/humbertodias/Fenix64",
+    "license": "GPL-2.0-or-later",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/humbertodias/Fenix64/releases/download/0.84.1/fenix-windows-mingw-static-0.84.1.zip",
+            "hash": "c602c037bc114f5d1b758a0428f39e669309bb090f27e476162c3857fb41cee5"
+        }
+    },
+    "bin": [
+        "fxc.exe",
+        "fxi.exe",
+        "map.exe",
+        "fpg.exe"
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/humbertodias/Fenix64/releases/download/$version/fenix-windows-mingw-static-$version.zip"
+            }
+        }
+    }
+}

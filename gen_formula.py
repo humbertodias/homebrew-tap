@@ -51,7 +51,7 @@ def asset_name(pkg, target, ext, version_token):
     return pattern.format(
         name=pkg["name"],
         version=version_token,
-        target=target,
+        target=pkg.get("asset_targets", {}).get(target, target),
         ext=ext,
         linkage=pkg.get("linkage", "static"),
     )
@@ -104,6 +104,8 @@ def ruby_class_name(name):
 def install_lines(pkg):
     if pkg.get("layout") == "libexec":
         lines = ["    libexec.install Dir[\"*\"]"]
+        if pkg.get("chmod_bin"):
+            lines.extend(f'    chmod 0755, libexec/"{binary}"' for binary in pkg["bin"])
         lines.extend(f'    bin.write_exec_script libexec/"{binary}"' for binary in pkg["bin"])
         return "\n".join(lines)
     return "\n".join(f'    bin.install "{binary}"' for binary in pkg["bin"])
@@ -138,7 +140,7 @@ def formula_text(pkg, sums, source_url):
     if pkg.get("conflicts"):
         quoted = ", ".join(f'"{name}"' for name in pkg["conflicts"])
         conflicts = f"\n  conflicts_with {quoted}, because: \"both install the same binaries\"\n"
-    tests = []
+    tests = [f'    ENV["{key}"] = "{value}"' for key, value in pkg.get("test_env", {}).items()]
     for test in pkg.get("tests", []):
         binary = test["bin"]
         args = test.get("args", "")

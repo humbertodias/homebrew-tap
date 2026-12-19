@@ -29,6 +29,8 @@ binaries.
 - [bennugd64](https://github.com/humbertodias/BennuGD64) — 64-bit fork of the BennuGD compiler and interpreter
 - [bennugd64-shared](https://github.com/humbertodias/BennuGD64) — 64-bit fork of the BennuGD compiler and interpreter (shared modules)
 - [dcbver](https://github.com/humbertodias/dcbver) — Identify game engines and bytecode versions from game files
+- [fenix64](https://github.com/humbertodias/Fenix64) — 64-bit Fenix compiler, interpreter and graphics tools for 2D games
+- [fenix64-shared](https://github.com/humbertodias/Fenix64) — 64-bit Fenix compiler, interpreter and graphics tools for 2D games (shared modules)
 <!-- packages:end -->
 
 ## Add or update a package
