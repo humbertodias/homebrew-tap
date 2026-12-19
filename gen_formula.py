@@ -12,6 +12,9 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import urlencode
+
+from update_analytics import PERIODS
 
 ROOT = Path(__file__).resolve().parent
 PACKAGES = ROOT / "packages"
@@ -222,6 +225,17 @@ def scoop_text(pkg, sums, source_url):
     return json.dumps(manifest, indent=4) + "\n"
 
 
+def badge_url(name, period):
+    params = urlencode({
+        "url": "https://raw.githubusercontent.com/humbertodias/homebrew-tap/main/analytics.json",
+        "query": f"$['{name}']['{period}']",
+        "label": "brew",
+        "logo": "homebrew",
+        "color": "orange",
+    })
+    return f"https://img.shields.io/badge/dynamic/json?{params}"
+
+
 def update_readme(packages):
     readme_path = ROOT / "README.md"
     text = readme_path.read_text()
@@ -229,10 +243,22 @@ def update_readme(packages):
     end = "<!-- packages:end -->"
     if start not in text or end not in text:
         return
-    lines = []
+    lines = ["| Package | Description | 30 days | 90 days | 365 days |",
+             "|---|---|---:|---:|---:|"]
+    references = []
     for pkg in packages:
         for variant in expand(pkg):
-            lines.append(f'- [{variant["formula"]}]({pkg["homepage"]}) — {variant["desc"]}')
+            name = variant["formula"]
+            cells = [f'[{name}]({pkg["homepage"]})', variant["desc"]]
+            for period in PERIODS:
+                if not any(target in BREW_TARGETS for target in pkg["targets"]):
+                    cells.append("—")
+                    continue
+                key = f"{name}-{period}"
+                cells.append(f"![{name} installs over {period}][{key}]")
+                references.append(f"[{key}]: {badge_url(name, period)}")
+            lines.append("| " + " | ".join(cells) + " |")
+    lines.extend(["", *references, ""])
     block = start + "\n" + "\n".join(lines) + "\n" + end
     pre, rest = text.split(start, 1)
     _, post = rest.split(end, 1)

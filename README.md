@@ -25,12 +25,35 @@ binaries.
 
 ## Packages
 
+Badges show reported [Homebrew install events](https://formulae.brew.sh/analytics/)
+over rolling periods, including upgrades and reinstalls. A dash means no entry
+in the report. The [counts](analytics.json) refresh daily.
+
 <!-- packages:start -->
-- [bennugd64](https://github.com/humbertodias/BennuGD64) — 64-bit fork of the BennuGD compiler and interpreter
-- [bennugd64-shared](https://github.com/humbertodias/BennuGD64) — 64-bit fork of the BennuGD compiler and interpreter (shared modules)
-- [dcbver](https://github.com/humbertodias/dcbver) — Identify game engines and bytecode versions from game files
-- [fenix64](https://github.com/humbertodias/Fenix64) — 64-bit Fenix compiler, interpreter and graphics tools for 2D games
-- [fenix64-shared](https://github.com/humbertodias/Fenix64) — 64-bit Fenix compiler, interpreter and graphics tools for 2D games (shared modules)
+| Package | Description | 30 days | 90 days | 365 days |
+|---|---|---:|---:|---:|
+| [bennugd64](https://github.com/humbertodias/BennuGD64) | 64-bit fork of the BennuGD compiler and interpreter | ![bennugd64 installs over 30d][bennugd64-30d] | ![bennugd64 installs over 90d][bennugd64-90d] | ![bennugd64 installs over 365d][bennugd64-365d] |
+| [bennugd64-shared](https://github.com/humbertodias/BennuGD64) | 64-bit fork of the BennuGD compiler and interpreter (shared modules) | ![bennugd64-shared installs over 30d][bennugd64-shared-30d] | ![bennugd64-shared installs over 90d][bennugd64-shared-90d] | ![bennugd64-shared installs over 365d][bennugd64-shared-365d] |
+| [dcbver](https://github.com/humbertodias/dcbver) | Identify game engines and bytecode versions from game files | ![dcbver installs over 30d][dcbver-30d] | ![dcbver installs over 90d][dcbver-90d] | ![dcbver installs over 365d][dcbver-365d] |
+| [fenix64](https://github.com/humbertodias/Fenix64) | 64-bit Fenix compiler, interpreter and graphics tools for 2D games | ![fenix64 installs over 30d][fenix64-30d] | ![fenix64 installs over 90d][fenix64-90d] | ![fenix64 installs over 365d][fenix64-365d] |
+| [fenix64-shared](https://github.com/humbertodias/Fenix64) | 64-bit Fenix compiler, interpreter and graphics tools for 2D games (shared modules) | ![fenix64-shared installs over 30d][fenix64-shared-30d] | ![fenix64-shared installs over 90d][fenix64-shared-90d] | ![fenix64-shared installs over 365d][fenix64-shared-365d] |
+
+[bennugd64-30d]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhumbertodias%2Fhomebrew-tap%2Fmain%2Fanalytics.json&query=%24%5B%27bennugd64%27%5D%5B%2730d%27%5D&label=brew&logo=homebrew&color=orange
+[bennugd64-90d]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhumbertodias%2Fhomebrew-tap%2Fmain%2Fanalytics.json&query=%24%5B%27bennugd64%27%5D%5B%2790d%27%5D&label=brew&logo=homebrew&color=orange
+[bennugd64-365d]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhumbertodias%2Fhomebrew-tap%2Fmain%2Fanalytics.json&query=%24%5B%27bennugd64%27%5D%5B%27365d%27%5D&label=brew&logo=homebrew&color=orange
+[bennugd64-shared-30d]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhumbertodias%2Fhomebrew-tap%2Fmain%2Fanalytics.json&query=%24%5B%27bennugd64-shared%27%5D%5B%2730d%27%5D&label=brew&logo=homebrew&color=orange
+[bennugd64-shared-90d]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhumbertodias%2Fhomebrew-tap%2Fmain%2Fanalytics.json&query=%24%5B%27bennugd64-shared%27%5D%5B%2790d%27%5D&label=brew&logo=homebrew&color=orange
+[bennugd64-shared-365d]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhumbertodias%2Fhomebrew-tap%2Fmain%2Fanalytics.json&query=%24%5B%27bennugd64-shared%27%5D%5B%27365d%27%5D&label=brew&logo=homebrew&color=orange
+[dcbver-30d]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhumbertodias%2Fhomebrew-tap%2Fmain%2Fanalytics.json&query=%24%5B%27dcbver%27%5D%5B%2730d%27%5D&label=brew&logo=homebrew&color=orange
+[dcbver-90d]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhumbertodias%2Fhomebrew-tap%2Fmain%2Fanalytics.json&query=%24%5B%27dcbver%27%5D%5B%2790d%27%5D&label=brew&logo=homebrew&color=orange
+[dcbver-365d]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhumbertodias%2Fhomebrew-tap%2Fmain%2Fanalytics.json&query=%24%5B%27dcbver%27%5D%5B%27365d%27%5D&label=brew&logo=homebrew&color=orange
+[fenix64-30d]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhumbertodias%2Fhomebrew-tap%2Fmain%2Fanalytics.json&query=%24%5B%27fenix64%27%5D%5B%2730d%27%5D&label=brew&logo=homebrew&color=orange
+[fenix64-90d]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhumbertodias%2Fhomebrew-tap%2Fmain%2Fanalytics.json&query=%24%5B%27fenix64%27%5D%5B%2790d%27%5D&label=brew&logo=homebrew&color=orange
+[fenix64-365d]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhumbertodias%2Fhomebrew-tap%2Fmain%2Fanalytics.json&query=%24%5B%27fenix64%27%5D%5B%27365d%27%5D&label=brew&logo=homebrew&color=orange
+[fenix64-shared-30d]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhumbertodias%2Fhomebrew-tap%2Fmain%2Fanalytics.json&query=%24%5B%27fenix64-shared%27%5D%5B%2730d%27%5D&label=brew&logo=homebrew&color=orange
+[fenix64-shared-90d]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhumbertodias%2Fhomebrew-tap%2Fmain%2Fanalytics.json&query=%24%5B%27fenix64-shared%27%5D%5B%2790d%27%5D&label=brew&logo=homebrew&color=orange
+[fenix64-shared-365d]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhumbertodias%2Fhomebrew-tap%2Fmain%2Fanalytics.json&query=%24%5B%27fenix64-shared%27%5D%5B%27365d%27%5D&label=brew&logo=homebrew&color=orange
+
 <!-- packages:end -->
 
 ## Add or update a package
