@@ -25,7 +25,8 @@
     },
     "bin": [
         "bgdc",
-        "bgdi"
+        "bgdi",
+        "bgdi-dap"
     ],
     "tests": [
         {
@@ -37,6 +38,11 @@
             "bin": "bgdi",
             "match": "BGDI {version}",
             "status": 255
+        },
+        {
+            "bin": "bgdi-dap",
+            "args": "--help",
+            "match": "Usage: bgdi-dap"
         }
     ]
 }

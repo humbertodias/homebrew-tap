@@ -29,10 +29,12 @@ class Bennugd64Shared < Formula
     libexec.install Dir["*"]
     bin.write_exec_script libexec/"bgdc"
     bin.write_exec_script libexec/"bgdi"
+    bin.write_exec_script libexec/"bgdi-dap"
   end
 
   test do
     assert_match "BGDC #{version}", shell_output("#{bin}/bgdc --help")
     assert_match "BGDI #{version}", shell_output("#{bin}/bgdi 2>&1", 255)
+    assert_match "Usage: bgdi-dap", shell_output("#{bin}/bgdi-dap --help")
   end
 end

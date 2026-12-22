@@ -12,7 +12,8 @@
     },
     "bin": [
         "bgdc.exe",
-        "bgdi.exe"
+        "bgdi.exe",
+        "bgdi-dap.exe"
     ],
     "checkver": "github",
     "autoupdate": {
