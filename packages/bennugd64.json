@@ -4,7 +4,7 @@
     "homepage": "https://github.com/humbertodias/BennuGD64",
     "license": "Zlib",
     "repo": "humbertodias/BennuGD64",
-    "version": "1.0.12",
+    "version": "1.0.15",
     "asset": "{name}-{version}-{target}-{linkage}.{ext}",
     "default_linkage": "static",
     "linkages": [
@@ -26,7 +26,8 @@
     "bin": [
         "bgdc",
         "bgdi",
-        "bgdi-dap"
+        "bgdi-dap",
+        "bgdi-debug"
     ],
     "tests": [
         {

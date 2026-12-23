@@ -1,25 +1,25 @@
-# Generated from packages/bennugd64.json (1.0.12, static). See README.md to refresh.
+# Generated from packages/bennugd64.json (1.0.15, static). See README.md to refresh.
 class Bennugd64 < Formula
   desc "64-bit fork of the BennuGD compiler and interpreter"
   homepage "https://github.com/humbertodias/BennuGD64"
-  version "1.0.12"
+  version "1.0.15"
   license "Zlib"
 
   on_macos do
     on_arm do
-      url "https://github.com/humbertodias/BennuGD64/releases/download/1.0.12/bennugd64-1.0.12-macos-arm64-static.tar.gz"
-      sha256 "690ca0072edc9974b3ba511b05316437dccc0f5a8c3935194a3ce0843938ca47"
+      url "https://github.com/humbertodias/BennuGD64/releases/download/1.0.15/bennugd64-1.0.15-macos-arm64-static.tar.gz"
+      sha256 "6683000efd202ab0cae508a7888f637a33bb230c1ec711b2675d3ece3a541848"
     end
     on_intel do
-      url "https://github.com/humbertodias/BennuGD64/releases/download/1.0.12/bennugd64-1.0.12-macos-x86_64-static.tar.gz"
-      sha256 "2702e9f56a8fef6d0891f526882a638084a035df693ad2031d177656bae43080"
+      url "https://github.com/humbertodias/BennuGD64/releases/download/1.0.15/bennugd64-1.0.15-macos-x86_64-static.tar.gz"
+      sha256 "5d9768ed7bbccb378e1a2b98cdfc2f7e7ed12cfc265889e76ec0c33adcf34b99"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/humbertodias/BennuGD64/releases/download/1.0.12/bennugd64-1.0.12-linux-x86_64-static.tar.gz"
-      sha256 "5904cf6205b36d1a270fd1eb148f19d657d4f434e5e59d2d6015c3f71c509777"
+      url "https://github.com/humbertodias/BennuGD64/releases/download/1.0.15/bennugd64-1.0.15-linux-x86_64-static.tar.gz"
+      sha256 "40f4aed822c6fc622e9339c75c39b3793a12a8e7d893bfc047902f5492467bab"
     end
   end
 
@@ -29,6 +29,7 @@ class Bennugd64 < Formula
     bin.install "bgdc"
     bin.install "bgdi"
     bin.install "bgdi-dap"
+    bin.install "bgdi-debug"
   end
 
   test do
