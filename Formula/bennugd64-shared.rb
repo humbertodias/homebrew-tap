@@ -31,11 +31,13 @@ class Bennugd64Shared < Formula
     bin.write_exec_script libexec/"bgdi"
     bin.write_exec_script libexec/"bgdi-dap"
     bin.write_exec_script libexec/"bgdi-debug"
+    bin.write_exec_script libexec/"bgdc-lsp"
   end
 
   test do
     assert_match "BGDC #{version}", shell_output("#{bin}/bgdc --help")
     assert_match "BGDI #{version}", shell_output("#{bin}/bgdi 2>&1", 255)
     assert_match "Usage: bgdi-dap", shell_output("#{bin}/bgdi-dap --help")
+    assert_match "Usage: bgdc-lsp", shell_output("#{bin}/bgdc-lsp --help")
   end
 end

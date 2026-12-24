@@ -30,11 +30,13 @@ class Bennugd64 < Formula
     bin.install "bgdi"
     bin.install "bgdi-dap"
     bin.install "bgdi-debug"
+    bin.install "bgdc-lsp"
   end
 
   test do
     assert_match "BGDC #{version}", shell_output("#{bin}/bgdc --help")
     assert_match "BGDI #{version}", shell_output("#{bin}/bgdi 2>&1", 255)
     assert_match "Usage: bgdi-dap", shell_output("#{bin}/bgdi-dap --help")
+    assert_match "Usage: bgdc-lsp", shell_output("#{bin}/bgdc-lsp --help")
   end
 end

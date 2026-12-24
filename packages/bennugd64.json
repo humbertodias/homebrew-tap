@@ -27,7 +27,8 @@
         "bgdc",
         "bgdi",
         "bgdi-dap",
-        "bgdi-debug"
+        "bgdi-debug",
+        "bgdc-lsp"
     ],
     "tests": [
         {
@@ -44,6 +45,11 @@
             "bin": "bgdi-dap",
             "args": "--help",
             "match": "Usage: bgdi-dap"
+        },
+        {
+            "bin": "bgdc-lsp",
+            "args": "--help",
+            "match": "Usage: bgdc-lsp"
         }
     ]
 }

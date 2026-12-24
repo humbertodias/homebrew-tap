@@ -14,7 +14,8 @@
         "bgdc.exe",
         "bgdi.exe",
         "bgdi-dap.exe",
-        "bgdi-debug.exe"
+        "bgdi-debug.exe",
+        "bgdc-lsp.exe"
     ],
     "checkver": "github",
     "autoupdate": {
