@@ -1,25 +1,25 @@
-# Generated from packages/bennugd64.json (1.0.16, shared). See README.md to refresh.
+# Generated from packages/bennugd64.json (1.0.17, shared). See README.md to refresh.
 class Bennugd64Shared < Formula
   desc "64-bit fork of the BennuGD compiler and interpreter (shared modules)"
   homepage "https://github.com/humbertodias/BennuGD64"
-  version "1.0.16"
+  version "1.0.17"
   license "Zlib"
 
   on_macos do
     on_arm do
-      url "https://github.com/humbertodias/BennuGD64/releases/download/1.0.16/bennugd64-1.0.16-macos-arm64-shared.tar.gz"
-      sha256 "316046e1ead97e1bd914115e779a8e5868de0ace8b4f8410f515b19adf6b5a1c"
+      url "https://github.com/humbertodias/BennuGD64/releases/download/1.0.17/bennugd64-1.0.17-macos-arm64-shared.tar.gz"
+      sha256 "affa98a4b98b64fea518220250bdca9d7d5d349773ee39bb521bc466a2a51e76"
     end
     on_intel do
-      url "https://github.com/humbertodias/BennuGD64/releases/download/1.0.16/bennugd64-1.0.16-macos-x86_64-shared.tar.gz"
-      sha256 "623b726d4f4572bfc4506f20748cd96386f99eee5d077924f62150a18ebc689a"
+      url "https://github.com/humbertodias/BennuGD64/releases/download/1.0.17/bennugd64-1.0.17-macos-x86_64-shared.tar.gz"
+      sha256 "b9e3e8d49d39ddb217506f1cbfbf4df7bf8d9e015d6237457a7c7b6f92825030"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/humbertodias/BennuGD64/releases/download/1.0.16/bennugd64-1.0.16-linux-x86_64-shared.tar.gz"
-      sha256 "052b17b290976c3739c078425617583eca8729f3fbb1f109656c624e14dba547"
+      url "https://github.com/humbertodias/BennuGD64/releases/download/1.0.17/bennugd64-1.0.17-linux-x86_64-shared.tar.gz"
+      sha256 "455717e74c45d6c01c56efdfc6ac8cea474b48086ab1fc29a0681cf058bcda5c"
     end
   end
 
